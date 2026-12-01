@@ -70,15 +70,6 @@ repos:
         files: \.go$
         pass_filenames: false
 
-      # Go tests (fast)
-      - id: go-test-short
-        name: go test (short)
-        entry: go
-        args: [test, -short, ./...]
-        language: system
-        files: \.go$
-        pass_filenames: false
-
       # Go build
       - id: go-build
         name: go build

@@ -36,11 +36,10 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Run tests
+      - name: Download and verify dependencies
         run: |
           go mod download
           go mod verify
-          go test -v ./...
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4

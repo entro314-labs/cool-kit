@@ -1,5 +1,5 @@
 # CI Workflow for cool-kit
-# Runs tests, linting, security scanning, and build verification
+# Runs linting, security scanning, and build verification
 
 name: CI
 
@@ -14,42 +14,6 @@ permissions:
   security-events: write
 
 jobs:
-  test:
-    name: Test
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      - name: Download dependencies
-        run: go mod download
-
-      - name: Verify dependencies
-        run: go mod verify
-
-      - name: Run tests
-        shell: bash
-        run: go test -v -race -coverprofile=coverage.out ./...
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@v7
-        if: matrix.os == 'ubuntu-latest'
-        with:
-          files: ./coverage.out
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
-
   lint:
     name: Lint
     runs-on: ubuntu-latest

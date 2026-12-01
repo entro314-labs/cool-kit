@@ -524,9 +524,6 @@ go mod tidy
 # Build
 go build
 
-# Run tests
-go test ./...
-
 # Format code
 go fmt ./...
 ```

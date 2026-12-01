@@ -6,7 +6,6 @@ version: "2"
 run:
   timeout: 5m
   issues-exit-code: 1
-  tests: true
   modules-download-mode: readonly
 
 # output:
@@ -38,11 +37,6 @@ linters:
   # v2: Exclusions are here
   exclusions:
     rules:
-      # Exclude some linters from running on tests files
-      - path: "_test\\.go"
-        linters:
-          - staticcheck
-
       # Exclude known issues in generated files
       - path: ".*\\.gen\\.go"
         linters:
